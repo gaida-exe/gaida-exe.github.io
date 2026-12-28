@@ -1,0 +1,42 @@
+/* on top of the HTML5 UP theme in assets/ */
+#main .container { max-width: 1100px; width: calc(100% - 30px); }
+.panel { background: #e6e6e6; color: #222; border-radius: 6px; padding: 30px; }
+.panel h2, .panel h3 { color: #222; margin: 0 0 6px; }
+.panel h2 { font-size: 1.5em; }
+.panel h3 { font-size: 1.2em; margin-top: 4px; }
+.panel p, .panel ul { margin: 0 0 12px; }
+.panel ul { list-style: disc; padding-left: 20px; }
+.panel img { max-width: 100%; height: auto; }
+.panel .small { font-size: 0.85em; color: #555; }
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; margin-bottom: 12px; }
+
+/* timeline: date | work | own projects */
+.tl { display: grid; grid-template-columns: 90px 1fr 1.4fr; }
+.tl > * { padding: 18px 16px; border-top: 2px solid #c4c4c4; min-width: 0; }
+.tl > time { padding-left: 0; border-right: 4px solid #4a1010; font-family: 'Open Sans Condensed', sans-serif; font-weight: 700; line-height: 1.4; }
+.tl.head > * { border-top: 0; padding-top: 0; }
+
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+.shots.phones { grid-template-columns: repeat(4, 1fr); }
+.shots img, .shots a { display: block; }
+
+@media screen and (max-width: 736px) {
+	.panel { padding: 18px; }
+	.tl { display: block; border-left: 4px solid #4a1010; padding-left: 12px; }
+	.tl > *, .tl > time { display: block; border: 0; padding: 8px 0; }
+	.tl.head, .tl > div:empty { display: none; }
+}
+.panel strong, .panel b { color: #222; }
+
+/* enlarged image, see zoom.js */
+.panel img { cursor: zoom-in; }
+.zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96vh; overflow: hidden; }
+.zoom img { display: block; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
+.zoom::backdrop { background: rgba(0, 0, 0, .85); }
+.zoom:focus, .zoom:focus-visible { outline: none; }
+
+/* project pages */
+.article { max-width: 820px; margin: 0 auto; font-size: 1.15em; }
+.article h3 { margin-top: 24px; }
+.article .shots img { width: 100%; }
+.panel h3 a { color: inherit; }

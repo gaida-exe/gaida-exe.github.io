@@ -1,0 +1,75 @@
+<!DOCTYPE HTML>
+<!--
+	TXT by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Meteora - Sebastian Gaida</title>
+	<link rel="stylesheet" href="assets/css/main.css">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="page-wrapper">
+
+<nav id="nav"><ul><li><a href="index.html">Projects</a></li><li><a href="about.html">About me</a></li></ul></nav>
+
+<section id="main">
+<div class="container">
+<div class="panel article">
+<p><a href="index.html">← back to projects</a></p>
+<h2>Meteora</h2>
+<p class="small">My own renderer, since August 2022, ongoing</p>
+<p>Meteora is a real-time path tracer and scene editor written in C++20 and Vulkan, for Windows and Linux. I build it to learn rendering and renderer architecture.</p>
+<p>It started with NVIDIA's <a href="https://github.com/nvpro-samples/vk_raytracing_tutorial_KHR">Vulkan ray tracing tutorial</a> in August 2022. After that I started my own code base. In 2023 came my own Vulkan layer, memory allocation, model loading, a camera and the first UI, and it has grown from there.</p>
+<p><strong>I don't use AI in the renderer.</strong> The rendering and backend code is all written by me. I only use AI to find bugs and to help with CMake.</p>
+<p><img src="images/meteora/editor.webp" loading="lazy" alt="Meteora editor with the Bistro scene"></p>
+
+<h3>How a frame is rendered</h3>
+<p>Meteora is a hybrid path tracer. The first hit can be rasterized into a visibility buffer, with frustum culling on the GPU, or it can be traced with ray queries, and there is a split view to compare both. Everything after that is path traced.</p>
+<p>The path tracer is a wavefront design: instead of one big shader that follows a path from start to end, every stage is its own compute pass over all pixels. One pass reads the material at the hit, the next evaluates the lights with shadow rays and picks the next direction, and another one traces the next ray. The state of the paths lives in GPU buffers between the passes.</p>
+<p>At the end the image is accumulated or denoised with Intel Open Image Denoise, which shares memory with Vulkan, then auto exposure and tone mapping are applied.</p>
+<p><img src="images/meteora/bistro10.webp" loading="lazy" alt="Bistro with 10 lights"></p>
+
+<h3>Under the hood</h3>
+<p>Below the renderer sits my own render hardware interface over Vulkan. A job system loads and decodes assets and compiles shaders on worker threads, pipelines are built in parallel, compiled shaders are cached and can be reloaded while the editor runs. Textures are compressed on the GPU to BC4, BC5, BC6H and BC7. Scenes are loaded from glTF and FBX.</p>
+
+<h3>Editor and testing</h3>
+<p>The editor uses Dear ImGui: scene hierarchy, details panel, gizmo, picking, debug views, a GPU profiler and Tracy. Meteora can also render a scene from the command line and save the image, which I use to compare my test scenes against Blender Cycles.</p>
+<p><img src="images/meteora/sanmiguel.webp" loading="lazy" alt="San Miguel courtyard"></p>
+<p><img src="images/meteora/bistro.webp" loading="lazy" alt="Bistro lit by the sky"></p>
+<p class="small">Scenes: <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Bistro</a> by Amazon Lumberyard (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), San Miguel by Guillermo M. Leal Llaguno, from the <a href="https://casual-effects.com/data/">McGuire archive</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
+</div>
+</div>
+</section>
+
+<footer id="footer">
+<div class="container">
+	<section>
+		<h2 class="major"><span>Contact</span></h2>
+		<ul class="contact">
+			<li><a class="icon brands fa-github" href="https://github.com/gaida-exe"><span class="label">GitHub</span></a></li>
+			<li><a class="icon brands fa-xing" href="https://www.xing.com/profile/Sebastian_Gaida5/cv"><span class="label">Xing</span></a></li>
+			<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/sebastian-gaida-201495221/"><span class="label">LinkedIn</span></a></li>
+		</ul>
+	</section>
+	<div id="copyright">
+		<ul class="menu"><li>Website by Sebastian Gaida. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li><li><a href="impressum.html">Impressum</a></li></ul>
+	</div>
+</div>
+</footer>
+
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.dropotron.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="zoom.js"></script>
+</body>
+</html>

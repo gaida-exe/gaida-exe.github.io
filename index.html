@@ -4,94 +4,152 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
-	<head>
-		<title>Dradozer - Home</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="homepage is-preload">
-		<div id="page-wrapper">
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sebastian Gaida - Projects</title>
+	<link rel="stylesheet" href="assets/css/main.css">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="page-wrapper">
 
-			<!-- Nav -->
-				<nav id="nav">
-					<ul>
-						<li class="current"><a href="index.html">Home</a></li>
-						<li><a href="projects.html">Projects</a></li>
-					</ul>
-				</nav>
+<nav id="nav"><ul><li class="current"><a href="index.html">Projects</a></li><li><a href="about.html">About me</a></li></ul></nav>
 
-			<!-- Main -->
-			<section id="main">
-				<div class="container">
-					<div class="row">
-						<div class="col-9 col-12-medium imp-medium">
-							<div class="content">
+<section id="main">
+<div class="container">
+<div class="panel">
 
-								<!-- Content -->
+<div class="tl head">
+	<span></span>
+	<h2>Work and studies</h2>
+	<h2>My own stuff</h2>
+</div>
 
-									<article class="box page-content">
+<div class="tl">
+	<time>2022<br>– today</time>
+	<div>
+		<h3>Maxon, software developer</h3>
+		<p class="small">Since October 2022</p>
+		<p>I work on Redshift Live, the real-time render mode of <a href="https://www.maxon.net/en/redshift">Redshift</a>, before that on Redshift RT. Mainly C++ and DirectX 12 / Metal rendering.</p>
+	</div>
+	<div>
+		<h3><a href="meteora.html">Meteora, my own renderer (ongoing)</a></h3>
+		<p>Since August 2022. A real-time hybrid path tracer with its own editor, written in C++20, Vulkan and Slang. I am still working on it.</p>
+		<p><strong>I don't use AI in the renderer.</strong> The rendering and backend code is all written by me. I only use AI to find bugs and to help with CMake.</p>
+		<a href="images/meteora/editor.webp"><img src="images/meteora/editor.webp" width="1920" height="1032" loading="lazy" alt="Meteora editor with the Bistro scene"></a>
+		<div class="shots three"><a href="images/meteora/bistro10.webp"><img src="images/meteora/bistro10.webp" width="1920" height="1080" loading="lazy" alt="Bistro with 10 lights"></a><a href="images/meteora/sanmiguel.webp"><img src="images/meteora/sanmiguel.webp" width="1920" height="1080" loading="lazy" alt="San Miguel courtyard"></a><a href="images/meteora/bistro.webp"><img src="images/meteora/bistro.webp" width="1920" height="1080" loading="lazy" alt="Bistro lit by the sky"></a></div>
+		<p class="small">Scenes: <a href="https://developer.nvidia.com/orca/amazon-lumberyard-bistro">Bistro</a> by Amazon Lumberyard (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), San Miguel by Guillermo M. Leal Llaguno, from the <a href="https://casual-effects.com/data/">McGuire archive</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
+		<ul>
+			<li>Wavefront path tracer with ray queries</li>
+			<li>First hit rasterized (visibility buffer) or ray traced</li>
+			<li>GGX materials, direct light sampling, environment maps</li>
+			<li>Open Image Denoise, auto exposure, tone mapping</li>
+			<li>Own RHI, job system, shader hot reload</li>
+			<li>GPU texture compression (BC4–BC7), frustum culling</li>
+			<li>glTF and FBX loading, gizmo, picking, debug views, profiler</li>
+		</ul>
+	</div>
+</div>
 
-										<header>
-											Hello there.<br />
-											My name is Sebastian Gaida and I am a Computervisualistic master student at the <a href="https://www.uni-koblenz-landau.de/de/koblenz/fb4/icv">University of Koblenz</a>.
-                                            </br>
-											I'm interested in computer graphics and games.
-                                            <br>
-											As a workingstudent I was working at <a href="https://ca-digit.com/">CA Digital</a> for 1 year and 10 month. I mainly fixed bugs and improved the workflow of the lab software by adding or adjusting features.
-                                            <br>
-											My latest archievment was to graduate with a Master of Science. I wrote my thesis about OpenVDB and achieved a realtime rendering performance.
-                                            <br>
-                                            Check it out over <a href="projects.html">here</a></li>.
-										</header>
-									</article>
+<div class="tl">
+	<time>2026<br>– today</time>
+	<div></div>
+	<div>
+		<h3><a href="hybrid.html">Hybrid, my training app</a></h3>
+		<p>I wanted training, recovery and food in one place, so I built it. I use it myself and keep polishing it.</p>
+		<p><strong>Private on purpose:</strong> no ads, no analytics, no backend, no account, and the database on the phone is encrypted.</p>
+		<div class="shots phones"><a href="images/hybrid/today.webp"><img src="images/hybrid/today.webp" width="600" height="1344" loading="lazy" alt="Today screen"></a><a href="images/hybrid/food.webp"><img src="images/hybrid/food.webp" width="600" height="1344" loading="lazy" alt="Food screen"></a><a href="images/hybrid/workout.webp"><img src="images/hybrid/workout.webp" width="600" height="1344" loading="lazy" alt="Workout with rest timer"></a><a href="images/hybrid/progress.webp"><img src="images/hybrid/progress.webp" width="600" height="1344" loading="lazy" alt="Bench press progress"></a></div>
+		<p class="small">Sample data.</p>
+		<ul>
+			<li>Food diary with recipes, barcodes and an offline food list</li>
+			<li>Strength plans, rest timer, records</li>
+			<li>Running and cycling trends, race plans</li>
+			<li>Sleep, steps, heart rate from Health Connect</li>
+			<li>Flutter</li>
+		</ul>
+		<p><strong>Transparency:</strong> I also used this app to try out Claude: what is possible with it and how far I can get.</p>
+	</div>
+</div>
 
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
+<div class="tl">
+	<time>Aug 2022</time>
+	<div>
+		<h3><a href="openvdb.html">Master thesis: OpenVDB in real time</a></h3>
+		<p>Written during an internship at <a href="https://u-render.com/">U-Render</a>. I worked with <a href="https://github.com/ConfettiFX/The-Forge">The Forge</a> framework, NanoVDB and DirectX 12. The 563 MB cloud renders in about 6 ms.</p>
+		<iframe class="video" src="https://www.youtube-nocookie.com/embed/UBW1Td9nnQk" title="OpenVDB real-time rendering" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+	<div>
+		<h3>NVIDIA ray tracing tutorial</h3>
+		<p>I did NVIDIA's <a href="https://github.com/nvpro-samples/vk_raytracing_tutorial_KHR">Vulkan ray tracing tutorial</a>, and that was the start of Meteora.</p>
+	</div>
+</div>
 
-			<!-- Footer -->
-				<footer id="footer">
-					<div class="container">
-						<div class="row gtr-200">
-							<div class="col-12">
+<div class="tl">
+	<time>2021</time>
+	<div>
+		<h3><a href="vkcv.html">Vulkan framework</a></h3>
+		<p>Research internship with fellow students, where I really learned Vulkan. <a href="https://cvtag.de/alle-demos/vkcv-vulkan-framework/">VKCV</a></p>
+		<iframe class="video" src="https://www.youtube-nocookie.com/embed/_54dRCQ0hKY" title="VKCV Vulkan framework" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+		<h3><a href="pengus.html">Flying Pengus</a></h3>
+		<p>A short Blender film with a fellow student about penguins flying into space.</p>
+		<iframe class="video" src="https://www.youtube-nocookie.com/embed/63WaMDh2w2I" title="Flying Pengus" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+	<div></div>
+</div>
 
-								<!-- Contact -->
-								<section>
-									<h2 class="major"><span>Contact</span></h2>
-									<ul class="contact">
-										<li><a class="icon brands fa-github" 	href="https://github.com/gaida-exe"><span class="label"></span></a></li>
-										<li><a class="icon brands fa-xing" 		href="https://www.xing.com/profile/Sebastian_Gaida5/cv"><span class="label"></span></a></li>
-                                        <li><a class="icon brands fa-linkedin" 		href="https://www.linkedin.com/in/sebastian-gaida-201495221/"><span class="label"></span></a></li>
-									</ul>
-								</section>
-							</div>
-						</div>
+<div class="tl">
+	<time>2020</time>
+	<div>
+		<h3><a href="terrain.html">Procedural terrain</a></h3>
+		<p>Team project. I did the terrain: noise, tessellation and level of detail. <a href="https://github.com/gaida-exe/EZR">Code</a></p>
+		<a href="images/terrain.JPG"><img src="images/terrain.JPG" width="1282" height="756" loading="lazy" alt="Procedural terrain"></a>
+	</div>
+	<div></div>
+</div>
 
-						<!-- Copyright -->
-							<div id="copyright">
-								<ul class="menu">
-									<li>Website by Sebastian Gaida. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-									<li><a href="impressum.html">Impressum</a></li>
-								</ul>
-							</div>
+<div class="tl">
+	<time>2019</time>
+	<div>
+		<h3><a href="particles.html">Bachelor thesis: GPU particles</a></h3>
+		<p>A particle system on the GPU with an acceleration structure for the neighbor search. <a href="https://github.com/gaida-exe/particle-system">Code</a></p>
+		<iframe class="video" src="https://www.youtube-nocookie.com/embed/FzdeYVFt1bA" title="GPU particle simulation" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+		<h3><a href="arvr.html">AR/VR dungeon crawler</a></h3>
+		<p>Unity group project, I mostly did the AR side.</p>
+		<iframe class="video" src="https://www.youtube-nocookie.com/embed/wyJqWxhruRE" title="AR/VR dungeon crawler" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+	</div>
+	<div></div>
+</div>
 
-					</div>
-				</footer>
+</div>
+</div>
+</section>
 
-		</div>
+<footer id="footer">
+<div class="container">
+	<section>
+		<h2 class="major"><span>Contact</span></h2>
+		<ul class="contact">
+			<li><a class="icon brands fa-github" href="https://github.com/gaida-exe"><span class="label">GitHub</span></a></li>
+			<li><a class="icon brands fa-xing" href="https://www.xing.com/profile/Sebastian_Gaida5/cv"><span class="label">Xing</span></a></li>
+			<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/sebastian-gaida-201495221/"><span class="label">LinkedIn</span></a></li>
+		</ul>
+	</section>
+	<div id="copyright">
+		<ul class="menu"><li>Website by Sebastian Gaida. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li><li><a href="impressum.html">Impressum</a></li></ul>
+	</div>
+</div>
+</footer>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+</div>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.dropotron.min.js"></script>
+<script src="assets/js/jquery.scrolly.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="zoom.js"></script>
+</body>
 </html>
